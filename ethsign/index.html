@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>EthSign — Website design review</title>
+<style>
+@font-face{font-family:Inter;src:url(inter.woff2);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#302f2d;background:white;min-height:100svh;display:grid;place-items:center;font:450 16px Inter,sans-serif;letter-spacing:-.03em}
+main{width:min(1060px,90%);padding:58px 0}
+header{display:flex;align-items:center;justify-content:space-between;color:#6a6865;font-size:15px}
+img{width:103px;height:auto}
+h1{font-size:clamp(40px,6vw,76px);letter-spacing:-.065em;line-height:1.06;font-weight:440;margin:64px 0 32px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+a{border-radius:26px;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(250px,28vw,330px);padding:30px;text-decoration:none;color:white;background:radial-gradient(ellipse 88% 75% at 45% 12%,#ff610e,transparent),linear-gradient(#ff8946,#ffdec0 68%,#ff7922)}
+a+a{background:linear-gradient(168deg,#ffe7d4,#fffaf5 68%,white);color:#343231;box-shadow:inset 0 0 0 1px #f0eae4}
+b{font-weight:460;font-size:15px}strong{font-size:clamp(36px,4.4vw,56px);font-weight:435;letter-spacing:-.06em}
+a span{display:flex;align-items:center;justify-content:space-between}
+i{font:normal 26px Arial;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:white;color:#343231;transition:transform .25s}
+a+a i{background:#343231;color:white}
+a:hover i,a:focus-visible i{transform:translate(3px,-3px)}
+@media(max-width:680px){nav{grid-template-columns:1fr;gap:14px}main{padding:32px 0}h1{margin:40px 0 24px}a{min-height:200px;padding:22px}}
+</style></head>
+<body><main><header><img src="ethsign_241226075527.webp" alt="EthSign">Website design review</header>
+<h1>Sign, Certify, Execute</h1>
+<nav aria-label="Website previews">
+<a href="./orange/index.html"><b>Version A</b><span><strong>Orange</strong><i aria-hidden="true">↗</i></span></a>
+<a href="./light/index.html"><b>Version B</b><span><strong>Light</strong><i aria-hidden="true">↗</i></span></a>
+</nav></main></body></html>
