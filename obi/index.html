@@ -107,7 +107,7 @@ h1,h1 i{transition:font-variation-settings .24s}
 .field select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 .field small,.amount small,.eyebrow{font:400 13px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em}
 .value{margin-top:12px;font-size:21px;font-weight:550;letter-spacing:-.035em;gap:10px;justify-content:start}
-.value:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);margin-left:auto}
+.value:after{content:"";display:inline-block;flex:none;width:14px;height:14px;background-color:currentColor;--shape:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206l5%205%205-5%22%2F%3E%3C%2Fsvg%3E");-webkit-mask:var(--shape) center/contain no-repeat;mask:var(--shape) center/contain no-repeat;margin-left:auto}
 .icon{display:inline-flex;width:26px;height:26px;flex-shrink:0}
 .icon svg{width:100%;height:100%}
 #reverse{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:43px;height:43px;background:#fff3df;border:1px solid #8c6045;border-radius:50%;display:grid;place-items:center;z-index:1}
@@ -133,8 +133,8 @@ h2{font-weight:550;font-size:27px;line-height:1.17;letter-spacing:-.04em}
 .dates{font-size:14px;display:flex;gap:8px;justify-content:space-between;align-items:center}
 summary{font-size:19px;letter-spacing:-.03em;font-weight:550;list-style:none;display:flex;justify-content:space-between;align-items:center}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font-size:23px;font-weight:400}
-details[open] summary:after{content:"−"}
+summary:after{content:"";display:inline-block;flex:none;width:18px;height:18px;background-color:currentColor;--shape:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2.5%208h11M8%202.5v11%22%2F%3E%3C%2Fsvg%3E");-webkit-mask:var(--shape) center/contain no-repeat;mask:var(--shape) center/contain no-repeat}
+details[open]:not(.closing) summary:after{--shape:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2.5%208h11%22%2F%3E%3C%2Fsvg%3E")}
 details p,#position{margin-top:14px}
 table{border-collapse:collapse;width:100%;margin-top:16px;text-align:left;font-size:14px}
 td,th,#position .line{border-top:1px solid #21110a38;padding:10px 0}
@@ -143,7 +143,8 @@ dialog{width:min(380px,90%);background:#fff2de;color:#21110a;border:1px solid #3
 dialog::backdrop{background:#23110766;backdrop-filter:blur(5px)}
 dialog h2{margin-right:18px}
 dialog p{margin:12px 0;white-space:pre-line;overflow-wrap:anywhere}
-#close{position:absolute;right:12px;top:10px;font-size:24px;width:36px;height:36px}
+.back-arrow,.route-arrow{vertical-align:-.18em}
+#close{display:grid;place-items:center;position:absolute;right:12px;top:10px;font-size:24px;width:36px;height:36px}
 #choices button+button{background:transparent;color:inherit;border:1px solid;margin-top:9px}
 @media(max-width:600px){
 h1{font-size:14.7vw;margin-bottom:30px}
@@ -174,8 +175,8 @@ h2{font-size:23px}
 .row:before{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:1px;background:var(--rule)}
 .field small,.amount small,.line>span:not(.unit),.dates{color:var(--muted)}
 .value{font-size:20px;letter-spacing:-.02em;margin-top:9px;gap:9px}
-.value:after{width:7px;height:7px;margin-right:3px;transition:transform .18s}
-[aria-expanded=true] .value:after{transform:translateY(2px) rotate(225deg)}
+.value:after{margin-right:1px;transition:transform .18s}
+
 #reverse{background:#fff;border:1px solid #ddd8d1;color:var(--ink);width:39px;height:39px;box-shadow:0 2px 5px #201c1810}
 #reverse:hover,.primary,.primary:hover:not(:disabled){background:#211e1a;color:#fffdf9}
 .primary:hover:not(:disabled){background:#38332e}
@@ -197,7 +198,7 @@ dialog{color:#211e1a;background:#fffdf9}
 .choice .icon{width:23px;height:23px}
 .choice .sub{font-size:12px;color:var(--muted);display:block;font-weight:400}
 .choice[aria-selected=true]{background:#fff0df}
-.choice[aria-selected=true]:after{content:"";margin-left:auto;margin-right:5px;width:6px;height:12px;border:solid #ad4600;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.choice[aria-selected=true]:after{content:"";display:inline-block;flex:none;width:16px;height:16px;background-color:currentColor;--shape:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2.5%208l3.6%203.6%207.4-7.4%22%2F%3E%3C%2Fsvg%3E");-webkit-mask:var(--shape) center/contain no-repeat;mask:var(--shape) center/contain no-repeat;margin-left:auto;color:#ad4600}
 .choice.active:not([aria-selected=true]){background:#f0eee9}
 .options:focus-visible .active{box-shadow:inset 0 0 0 1px #282421}
 @media(max-width:600px){
@@ -211,7 +212,7 @@ dialog{color:#211e1a;background:#fffdf9}
 }
 .options:focus-visible .active{box-shadow:none}
 .field .value:after{transition:transform .14s}
-[aria-expanded=true] .value:after{transform:translateY(2px) rotate(-135deg)}
+
 #reverse{transition:background .15s,color .15s}
 @media(prefers-reduced-motion:reduce){.field,.field .value:after,#reverse{transition:none}}
 /* Warm surfaces and separate keyboard focus */
@@ -230,8 +231,8 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #b6
 #network .value{margin:0;font:inherit;gap:8px}
 #network .icon,.connected:before{width:19px;height:19px}
 .connected:before{content:"";border-radius:50%;background:conic-gradient(#f97d16 25%,#ffcb81 25% 50%,#b64d1c 50% 75%,#ffac42 75%);transform:rotate(45deg)}
-#network .value:after,.connected:after{content:"";width:6px;height:6px;border:solid #745c49;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin:0 1px 0 3px}
-#network[aria-expanded=true] .value:after{transform:translateY(2px) rotate(225deg)}
+#network .value:after,.connected:after{content:"";display:inline-block;flex:none;width:12px;height:12px;background-color:currentColor;--shape:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206l5%205%205-5%22%2F%3E%3C%2Fsvg%3E");-webkit-mask:var(--shape) center/contain no-repeat;mask:var(--shape) center/contain no-repeat;color:#745c49;margin:0 0 0 2px}
+[aria-expanded=true] .value:after{transform:rotate(180deg)}
 .tool-link{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 0;font-size:14px;line-height:20px;font-weight:500;letter-spacing:-.015em;text-decoration:none}
 .tool-link:after{content:"";position:absolute;inset:auto 0 7px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .22s ease-out}
 .tool-link:is(:hover,:focus-visible):after{transform:scaleX(1)}
@@ -338,7 +339,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #b6
 <h1>$SIGN <i>OBI</i></h1>
 <h2>Stake and Earn Your Share.</h2>
 <p>A basic income program for $SIGN holders. Participants earned a share of the reward pool by staking $SIGN. Leaving early meant giving up part of that share.</p>
-<a class="tool-link" href="https://stake.sign.global/legacy" target="_blank" rel="noopener">View legacy staking site <span aria-hidden="true">↗</span></a></div>
+<a class="tool-link" href="https://stake.sign.global/legacy" target="_blank" rel="noopener">View legacy staking site <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.5l9-9M4.5 3.5h8v8"/></svg></a></div>
 <section aria-label="Staking dashboard">
 <div class="sheet"><div class="row">
 <select hidden id="season" aria-label="Season"><option>Season 1</option><option selected>Season 2</option></select><button class="field" type="button"><small>Program</small><span class="value" aria-hidden="true"></span></button>
@@ -660,7 +661,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
   -->
-<dialog aria-labelledby="heading"><form method="dialog"><button id="close" aria-label="Close">×</button></form><h2 id="heading"></h2><p id="message"></p><div id="choices"></div></dialog><script>const $=q=>document.querySelector(q),dialog=$('dialog');
+<dialog aria-labelledby="heading"><form method="dialog"><button id="close" aria-label="Close"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5l9 9m0-9-9 9"/></svg></button></form><h2 id="heading"></h2><p id="message"></p><div id="choices"></div></dialog><script>const $=q=>document.querySelector(q),dialog=$('dialog');
 let wallet='';
 function show(title,body,actions){
  $('#heading').textContent=title;$('#message').textContent=body;

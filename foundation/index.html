@@ -271,6 +271,8 @@
       font-style: italic;
       font-variation-settings: "PIXL" 100;
     }
+    .action-arrow, .selection-arrow { vertical-align: -.18em; pointer-events: none; }
+    .selection-arrow { width: 1em; height: 1em; }
     .selection-marker {
       visibility: hidden;
       padding-inline-end: 4px;
@@ -898,13 +900,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <span class="category">Identity</span>
               <h3>Sign a claim on-chain</h3>
               <p>We sign claims on-chain so anyone can check them, on any blockchain.</p>
-              <a class="edge-link" href="https://app.sign.global/">Build with Sign Protocol →</a>
+              <a class="edge-link" href="https://app.sign.global/">Build with Sign Protocol&nbsp;<svg class="action-arrow" aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
             </article>
             <article class="product-detail" id="product-scan">
               <span class="category">Identity</span>
               <h3>Verify an attestation</h3>
               <p>Look up any attestation and check it yourself.</p>
-              <a class="edge-link" href="https://scan.sign.global/">Open SignScan →</a>
+              <a class="edge-link" href="https://scan.sign.global/">Open SignScan&nbsp;<svg class="action-arrow" aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
             </article>
             <article class="product-detail" id="product-token">
               <span class="category">Money</span>
@@ -914,9 +916,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <p>Already hold SIGN? See staking seasons and rewards, or bridge it to another chain.</p>
               </div>
               <div class="token-links">
-                <a class="edge-link" href="https://sign.global/sign">Learn about SIGN →</a>
-                <a class="edge-link" href="https://stake.sign.global/">SIGN Staking →</a>
-                <a class="edge-link" href="https://bridge.sign.global/">SIGN Bridge →</a>
+                <a class="edge-link" href="https://sign.global/sign">Learn about SIGN&nbsp;<svg class="action-arrow" aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+                <a class="edge-link" href="https://stake.sign.global/">SIGN Staking&nbsp;<svg class="action-arrow" aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+                <a class="edge-link" href="https://bridge.sign.global/">SIGN Bridge&nbsp;<svg class="action-arrow" aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
               </div>
             </article>
             <article class="product-detail" id="product-orange">
@@ -938,7 +940,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 </div>
                 <svg class="marks" aria-hidden="true" viewBox="0 0 55 55" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"><path d="M9 27L4 7M22 32Q31 16 40 10M30 46L51 39"/></svg>
               </div>
-              <a class="edge-link" href="https://orange.sign.global/">Join Orange Dynasty →</a>
+              <a class="edge-link" href="https://orange.sign.global/">Join Orange Dynasty&nbsp;<svg class="action-arrow" aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
             </article>
           </div>
         </div>
@@ -974,7 +976,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       name.textContent = link.textContent;
       marker.className = "selection-marker";
       marker.setAttribute("aria-hidden", "true");
-      marker.textContent = "→";
+      marker.innerHTML = '<svg class="selection-arrow" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg>';
       tab.append(name, marker);
       link.replaceWith(tab);
       panel.setAttribute("role", "tabpanel");
